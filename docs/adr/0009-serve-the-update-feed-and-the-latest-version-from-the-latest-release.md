@@ -11,7 +11,7 @@ Amends [8. Link the download button to the latest release's Torchsnap.dmg](0008-
 ## Context
 
 Torchsnap updates itself from a feed at
-`https://torchsnap.app/updates/latest.json` (torchsnap ADR 0053). Each
+`https://torchsnap.app/updates/latest.json` (torchsnap ADR 0025). Each
 torchsnap release uploads that feed as `release.json`, whose `version`
 field names the release. The hero showed no version next to the
 download button.

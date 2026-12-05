@@ -71,7 +71,7 @@ come from `site` in `astro.config.mjs`, which is `https://torchsnap.app`.
 ### The update feed
 
 Every Torchsnap release carries `release.json`, the feed installed apps
-read to find updates (torchsnap ADR 0053). The build downloads it from
+read to find updates (torchsnap ADR 0025). The build downloads it from
 `https://github.com/jakobwesthoff/torchsnap/releases/latest/download/release.json`,
 serves it unchanged as `https://torchsnap.app/updates/latest.json`, and
 shows its version in the hero's macOS pill, linked to the release notes

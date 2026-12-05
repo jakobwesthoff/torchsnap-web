@@ -1,6 +1,6 @@
 // The latest Torchsnap release, read once per build.
 //
-// Every Torchsnap release carries a `release.json` (torchsnap ADR 0053):
+// Every Torchsnap release carries a `release.json` (torchsnap ADR 0025):
 // the update feed installed apps read, with the version at its top. The
 // build downloads the one of the newest release that is not a
 // prerelease (GitHub's `releases/latest` skips those), serves it as
