@@ -14,6 +14,11 @@
   grows past one file.
 - Import nothing from the torchsnap repo; copy what is reused (ADR 0005).
 
+## Branches
+
+- Changes for an unreleased Torchsnap version go to `next`, never
+  `main`; `main` is the live site of the latest release (ADR 0010).
+
 ## Copy
 
 All text on the site follows `docs/copywriting-guide.md`.

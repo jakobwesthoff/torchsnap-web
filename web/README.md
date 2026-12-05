@@ -123,10 +123,16 @@ just trim-image <input> --padding 16     # keeps 16 px of margin
 
 The site is published with GitHub Pages under the custom domain
 `torchsnap.app` (ADR 0007). The workflow `.github/workflows/deploy.yml`
-at the repository root runs `just fullcycle` on every push to `main`, on
-pull requests, and on manual runs. It deploys `web/dist/` only from
-`main`, and only while the repository is public. A private repository
-gets the checks and the build as CI and no deployment.
+at the repository root runs `just fullcycle` on every push to `main` or
+`next`, on pull requests, and on manual runs. It deploys `web/dist/`
+only from `main`, and only while the repository is public. A private
+repository gets the checks and the build as CI and no deployment.
+
+`main` is the site of the latest Torchsnap release; changes for an
+unreleased version go to `next` (ADR 0010). After Torchsnap's
+`just release-publish`, fast-forward `main` to `next` and push `main`,
+which deploys them. A correction to the live site goes to `main` and is
+then merged into `next`.
 
 Before pushing a change to `main`:
 
