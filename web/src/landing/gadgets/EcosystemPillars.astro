@@ -3,17 +3,19 @@
 //
 // Three pillars, in order of importance:
 //   1. WebAssembly core — anyone can build a Gadget.
-//   2. Optional React/TSX frontends.
+//   2. Native custom views: a Gadget builds its own UI from the UI kit
+//      and Torchsnap draws it with its GPU renderer.
 //   3. We eat our own dog food: most bundled Gadgets are
 //      built on the same system third-party Gadgets use.
 //
 // Each pillar is anchored by a brand glyph rather than an
 // abstract heroicon: the WebAssembly mark (`simple-icons:
-// webassembly`) and the React mark (`simple-icons:react`)
-// from the simple-icons iconify set, plus a tiny inline
-// Snappy for the eat-our-own claim. The marks are coloured
-// in their respective brands so the visual immediately reads
-// "WASM and React are the technologies, Snappy is us."
+// webassembly`) and the Rust mark (`simple-icons:rust`), in
+// which the SDK and its UI kit are written, from the
+// simple-icons iconify set, plus a tiny inline Snappy for the
+// eat-our-own claim. The WebAssembly mark carries its brand
+// colour; the Rust mark is monochrome by brand and takes the
+// text colour, so it reads in both themes.
 //
 // The header's "For developers" entry jumps to this box
 // (`#developers`). The developer guide itself lives on
@@ -78,20 +80,22 @@ import snappyOriginal from "../../assets/mascots/snappy-original-1024.png";
         </div>
       </li>
 
-      {/* React — brand cyan, atom mark. Same dimensions as the
-          WASM mark so the column reads as a coherent triplet. */}
+      {/* Rust, monochrome mark in the text colour. Same dimensions
+          as the WASM mark so the column reads as a coherent triplet. */}
       <li class="flex items-center gap-5">
         <Icon
-          name="simple-icons:react"
-          class="h-10 w-10 shrink-0"
-          style="color: #61DAFB;"
-          aria-label="React"
+          name="simple-icons:rust"
+          class="h-10 w-10 shrink-0 text-text-primary"
+          aria-label="Rust"
         />
         <div class="min-w-0">
-          <div class="text-base font-semibold text-text-primary">Optional React frontends</div>
+          <div class="text-base font-semibold text-text-primary">
+            Your own views, at native speed
+          </div>
           <p class="mt-1 text-sm leading-relaxed text-text-secondary">
-            When a Gadget needs more than the standard result list, it can ship its own React/TSX
-            surface: settings panels, custom launcher views, inline strips above the results.
+            Lists, grids, detail panes, dialogs: a Gadget picks the parts it needs and Torchsnap
+            draws them with its own GPU renderer. Custom launcher views and inline strips look and
+            feel like the rest of the app.
           </p>
         </div>
       </li>
