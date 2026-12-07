@@ -13,6 +13,10 @@ describe("GADGET_DOCS", () => {
     }
   });
 
+  it("links the dictionary to its page", () => {
+    expect(GADGET_DOCS.dictionary).toBe(`${DOCS_BASE}dictionary/`);
+  });
+
   it("has a distinct URL per gadget", () => {
     const urls = Object.values(GADGET_DOCS);
     expect(new Set(urls).size).toBe(urls.length);

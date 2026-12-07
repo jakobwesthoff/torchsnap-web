@@ -35,6 +35,7 @@ export const GADGET_DOCS = {
   emojiPicker: `${DOCS_BASE}emoji-picker/`,
   calculator: `${DOCS_BASE}calculator/`,
   bangs: `${DOCS_BASE}bangs/`,
+  dictionary: `${DOCS_BASE}dictionary/`,
 } as const;
 
 export interface FeaturedGadget {
