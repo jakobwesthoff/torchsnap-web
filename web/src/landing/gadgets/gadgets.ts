@@ -71,7 +71,7 @@ export const FEATURED: FeaturedGadget[] = [
     icon: "heroicons:face-smile",
     tilt: "left",
     screenshot: { light: emojiPickerScreenshotLight, dark: emojiPickerScreenshotDark },
-    alt: "Torchsnap launcher in emoji-picker mode: the search field reads ':part', a grid of emojis fills the body, and the footer labels the selected glyph as 'partying_face — partying face'.",
+    alt: "Torchsnap launcher in emoji-picker mode: the search field reads ':part', a grid of emojis fills the body, and a line under the grid names the selected glyph, ':partying_face: partying face'.",
     docs: GADGET_DOCS.emojiPicker,
   },
   {
@@ -82,7 +82,7 @@ export const FEATURED: FeaturedGadget[] = [
     icon: "heroicons:calculator",
     tilt: "right",
     screenshot: { light: calculatorScreenshotLight, dark: calculatorScreenshotDark },
-    alt: "Torchsnap launcher with the expression '2^32 - 1' typed; the calculator's inline row shows the result 4294967295 above the standard footer.",
+    alt: "Torchsnap launcher with the expression '2^32 - 1' typed; the calculator's row shows the result 4294967295, and the footer offers to copy it or open it in Calculator.",
     docs: GADGET_DOCS.calculator,
   },
   {
