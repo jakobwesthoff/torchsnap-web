@@ -1,9 +1,9 @@
 // Featured Gadget trio for the alternating-row showcase.
 //
 // The order is deliberate. The emoji picker leads because its
-// custom React grid replaces the standard result list and is
-// therefore the strongest visual proof that a Gadget can ship
-// its own frontend. The calculator sits in the middle: its
+// grid view replaces the standard result list and is therefore
+// the strongest visual proof that a Gadget can bring its own
+// view. The calculator sits in the middle: its
 // capture is the shortest of the three (no result list, just
 // the inline-eval row), so flanking it with the two taller
 // shots avoids a vertical-rhythm dip at either end of the
