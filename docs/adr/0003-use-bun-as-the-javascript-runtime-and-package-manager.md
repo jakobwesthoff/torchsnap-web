@@ -1,4 +1,4 @@
-# 4. Use Bun as the JavaScript runtime and package manager
+# 3. Use Bun as the JavaScript runtime and package manager
 
 Date: 2026-05-03
 

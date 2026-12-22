@@ -1,4 +1,4 @@
-# 7. Host the website on GitHub Pages at torchsnap.app
+# 5. Host the website on GitHub Pages at torchsnap.app
 
 Date: 2026-09-23
 

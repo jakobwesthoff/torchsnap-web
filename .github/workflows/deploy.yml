@@ -4,7 +4,7 @@ name: Deploy
 # build) on pushes to `main` and `next` and on pull requests, and
 # publishes the site to GitHub Pages from `main`. `next` holds the
 # website for unreleased Torchsnap changes, so it is checked but never
-# published (ADR 0010). The Pages site serves https://torchsnap.app
+# published (ADR 0007). The Pages site serves https://torchsnap.app
 # through the custom domain set in the repository's Pages settings.
 
 on:

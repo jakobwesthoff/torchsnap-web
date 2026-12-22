@@ -8,7 +8,7 @@ repository,
 
 The site builds from this repository alone. It imports nothing from the
 Torchsnap repository, and anything it reuses from there is copied in
-(ADR 0005).
+(ADR 0004).
 
 ## Repository layout
 

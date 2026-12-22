@@ -12,12 +12,12 @@
 - `web/src/pages/`: Astro routes only.
 - Promote code from a page into its own folder once it is shared or
   grows past one file.
-- Import nothing from the torchsnap repo; copy what is reused (ADR 0005).
+- Import nothing from the torchsnap repo; copy what is reused (ADR 0004).
 
 ## Branches
 
 - Changes for an unreleased Torchsnap version go to `next`, never
-  `main`; `main` is the live site of the latest release (ADR 0010).
+  `main`; `main` is the live site of the latest release (ADR 0007).
 
 ## Copy
 

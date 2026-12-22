@@ -12,7 +12,7 @@ in `assets/`, the ADRs in `docs/adr/`, and the copywriting guide in
   repository root is the entrypoint for every task below. Its recipes
   run in `web/` and call the Bun scripts from `package.json`.
 - [Bun](https://bun.sh) as the package manager and script runner
-  (ADR 0004). `bun.lock` is the committed lockfile.
+  (ADR 0003). `bun.lock` is the committed lockfile.
 - Node.js 22.12 or newer. `bun run` starts the Astro CLI, and the CLI
   runs on Node. Astro 7 requires at least that version.
 - [oxipng](https://github.com/shssoichiro/oxipng) on your `PATH` if you
@@ -75,7 +75,7 @@ read to find updates (torchsnap ADR 0025). The build downloads it from
 `https://github.com/jakobwesthoff/torchsnap/releases/latest/download/release.json`,
 serves it unchanged as `https://torchsnap.app/updates/latest.json`, and
 shows its version in the hero's macOS pill, linked to the release notes
-(ADR 0009). GitHub's `releases/latest` skips prereleases.
+(ADR 0006). GitHub's `releases/latest` skips prereleases.
 
 The build fails when the download fails or the file has no stable
 version, so the previous deployment and its feed stay online.
@@ -122,14 +122,14 @@ just trim-image <input> --padding 16     # keeps 16 px of margin
 ## Releasing
 
 The site is published with GitHub Pages under the custom domain
-`torchsnap.app` (ADR 0007). The workflow `.github/workflows/deploy.yml`
+`torchsnap.app` (ADR 0005). The workflow `.github/workflows/deploy.yml`
 at the repository root runs `just fullcycle` on every push to `main` or
 `next`, on pull requests, and on manual runs. It deploys `web/dist/`
 only from `main`, and only while the repository is public. A private
 repository gets the checks and the build as CI and no deployment.
 
 `main` is the site of the latest Torchsnap release; changes for an
-unreleased version go to `next` (ADR 0010). After Torchsnap's
+unreleased version go to `next` (ADR 0007). After Torchsnap's
 `just release-publish`, fast-forward `main` to `next` and push `main`,
 which deploys them. A correction to the live site goes to `main` and is
 then merged into `next`.

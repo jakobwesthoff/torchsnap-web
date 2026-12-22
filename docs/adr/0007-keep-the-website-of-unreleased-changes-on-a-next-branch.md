@@ -1,4 +1,4 @@
-# 10. Keep the website of unreleased changes on a next branch
+# 7. Keep the website of unreleased changes on a next branch
 
 Date: 2026-12-05
 
@@ -9,7 +9,7 @@ Accepted
 ## Context
 
 `.github/workflows/deploy.yml` publishes the site from `main` on every
-push while the repository is public (ADR 0007). The site describes
+push while the repository is public (ADR 0005). The site describes
 Torchsnap, and changes to Torchsnap between releases change what the
 site says, such as the minimum macOS version or how gadgets draw their
 views. Pushed to `main`, those changes would go live before the version
