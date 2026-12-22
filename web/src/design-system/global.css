@@ -36,9 +36,6 @@
   font-display: swap;
 }
 
-/* Site-local token, declared here rather than in theme.css because
- * that file is a manual mirror of the plugin-SDK bundle (ADR-0005)
- * and stays byte-comparable with upstream. */
 @theme {
   --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
 }

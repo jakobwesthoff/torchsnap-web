@@ -5,9 +5,6 @@
 /* =========================================================
  * Torchsnap Design Tokens
  *
- * Copied from ../torchsnap/packages/plugin-sdk/theme.css per
- * ADR-0005. Refresh manually when the upstream tokens change.
- *
  * Dark mode is driven by `data-theme="dark"` on <html>.
  * ========================================================= */
 
