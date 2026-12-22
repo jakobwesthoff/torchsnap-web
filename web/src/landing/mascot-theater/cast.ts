@@ -8,7 +8,7 @@ import dino from "../../assets/mascots/snappy-dino-kigurumi-1024.png";
 import vampire from "../../assets/mascots/snappy-cape-and-fangs-1024.png";
 import wanderer from "../../assets/mascots/snappy-time-wanderer-striped-scarf-2-1024.png";
 import adventurer from "../../assets/mascots/snappy-relic-hunter-idol-1024.png";
-import minion from "../../assets/mascots/snappy-banana-goggle-minion-1024.png";
+import banana from "../../assets/mascots/snappy-banana-goggles-1024.png";
 import slasher from "../../assets/mascots/snappy-striped-sweater-claw-1024.png";
 import werewolf from "../../assets/mascots/snappy-werewolf-1024.png";
 
@@ -18,7 +18,7 @@ export const MASCOTS = {
   "cape-and-fangs": vampire,
   "time-wanderer-striped-scarf-2": wanderer,
   "relic-hunter-idol": adventurer,
-  "banana-goggle-minion": minion,
+  "banana-goggles": banana,
   "striped-sweater-claw": slasher,
   werewolf,
 } as const;
@@ -35,7 +35,7 @@ export const TINTS: Record<MascotId, number> = {
   "cape-and-fangs": 350, // deep blood red
   "time-wanderer-striped-scarf-2": 220, // cosmic blue (long stripey scarf is rainbow; tint stays neutral)
   "relic-hunter-idol": 35, // warm tan / leather
-  "banana-goggle-minion": 50, // banana yellow
+  "banana-goggles": 50, // banana yellow
   "striped-sweater-claw": 15, // rusty red (sweater)
   werewolf: 270, // unused: silhouette card uses its own night gradient
 };
@@ -85,7 +85,7 @@ export const CAST: CastEntry[] = [
   },
   // Bottom row (3)
   {
-    id: "banana-goggle-minion",
+    id: "banana-goggles",
     eyebrow: "#055 · Banana",
     headline: "Peel & launch",
     body: "Snappy armed with a banana. LAUNCH! BA-NA-NA!",
