@@ -13,7 +13,7 @@ in `assets/`, the ADRs in `docs/adr/`, and the copywriting guide in
   run in `web/` and call the Bun scripts from `package.json`.
 - [Bun](https://bun.sh) as the package manager and script runner
   (ADR 0003). `bun.lock` is the committed lockfile.
-- Node.js 22.12 or newer. `bun run` starts the Astro CLI, and the CLI
+- Node.js 22.23.4 or newer. `bun run` starts the Astro CLI, and the CLI
   runs on Node. Astro 7 requires at least that version.
 - [oxipng](https://github.com/shssoichiro/oxipng) on your `PATH` if you
   regenerate the favicons. `build:favicon` fails without it. `build:og`
