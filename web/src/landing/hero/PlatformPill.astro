@@ -14,9 +14,11 @@ interface Props {
   // Where a platform without a download stands: a beta build exists, or
   // nothing yet.
   stage?: "beta" | "soon";
+  // Page that says how to get the beta build. Links the stage.
+  stageUrl?: string;
 }
 
-const { os, available = false, note, version, stage = "soon" } = Astro.props;
+const { os, available = false, note, version, stage = "soon", stageUrl } = Astro.props;
 
 const META: Record<OS, { icon: string; label: string }> = {
   mac: { icon: "simple-icons:apple", label: "macOS" },
@@ -25,6 +27,7 @@ const META: Record<OS, { icon: string; label: string }> = {
 };
 
 const { icon, label } = META[os];
+const stageLabel = stage === "beta" ? "Beta" : "Coming soon";
 ---
 
 <span
@@ -48,7 +51,13 @@ const { icon, label } = META[os];
       · v{version.number}
     </a>
   )}
-  {!available && (
-    <span class="text-text-muted/80">· {stage === "beta" ? "Beta" : "Coming soon"}</span>
+  {!available && stageUrl && (
+    <a
+      href={stageUrl}
+      class="text-text-muted underline-offset-2 transition-colors hover:text-text-secondary hover:underline"
+    >
+      · {stageLabel}
+    </a>
   )}
+  {!available && !stageUrl && <span class="text-text-muted/80">· {stageLabel}</span>}
 </span>

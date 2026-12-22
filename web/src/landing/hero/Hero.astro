@@ -53,7 +53,11 @@ const latest = await latestRelease();
           note="Apple silicon, macOS 12+"
           version={{ number: latest.version, url: latest.url }}
         />
-        <PlatformPill os="linux" stage="beta" />
+        <PlatformPill
+          os="linux"
+          stage="beta"
+          stageUrl="https://docs.torchsnap.app/start/installing-on-linux/"
+        />
         <PlatformPill os="win" />
       </div>
 
