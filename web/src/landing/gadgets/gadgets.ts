@@ -36,6 +36,7 @@ export const GADGET_DOCS = {
   calculator: `${DOCS_BASE}calculator/`,
   bangs: `${DOCS_BASE}bangs/`,
   dictionary: `${DOCS_BASE}dictionary/`,
+  calendar: `${DOCS_BASE}calendar/`,
 } as const;
 
 export interface FeaturedGadget {

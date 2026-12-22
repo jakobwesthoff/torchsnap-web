@@ -9,10 +9,12 @@ interface Combo {
 }
 
 const COMBOS: Combo[] = [
+  // The default shortcut comes first: screen readers and visitors with
+  // reduced motion get only the first entry.
+  { keys: ["⌘", "⇧", "Space"] },
   { keys: ["⌘", "Space"] },
   { keys: ["⌃", "Space"] },
   { keys: ["⌥", "Space"] },
-  { keys: ["⌘", "⇧", "Space"] },
   { keys: ["F19"] },
 ];
 

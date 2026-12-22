@@ -16,7 +16,7 @@ interested in something more.
 
 At its heart, Torchsnap is made for people who like to keep their hands
 on the keyboard, and the hero says so: "a keyboard-first launcher for the
-apps, files, and small tasks you reach for all day." Nobody has to be a
+apps, settings, and small tasks you reach for all day." Nobody has to be a
 power user to feel at home on the page, though. The copy shows everyday
 moments, like an emoji for a sentence or a quick calculation, and those
 work for everyone.
