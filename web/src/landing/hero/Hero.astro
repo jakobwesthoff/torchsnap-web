@@ -53,8 +53,8 @@ const latest = await latestRelease();
           note="Apple silicon, macOS 12+"
           version={{ number: latest.version, url: latest.url }}
         />
+        <PlatformPill os="linux" stage="beta" />
         <PlatformPill os="win" />
-        <PlatformPill os="linux" />
       </div>
 
       <div class="mt-3.5 flex items-center gap-2 text-xs text-text-muted">

@@ -11,9 +11,12 @@ interface Props {
   note?: string;
   // Version of the current download, linked to its release notes.
   version?: { number: string; url: string };
+  // Where a platform without a download stands: a beta build exists, or
+  // nothing yet.
+  stage?: "beta" | "soon";
 }
 
-const { os, available = false, note, version } = Astro.props;
+const { os, available = false, note, version, stage = "soon" } = Astro.props;
 
 const META: Record<OS, { icon: string; label: string }> = {
   mac: { icon: "simple-icons:apple", label: "macOS" },
@@ -45,5 +48,7 @@ const { icon, label } = META[os];
       · v{version.number}
     </a>
   )}
-  {!available && <span class="text-text-muted/80">· Coming soon</span>}
+  {!available && (
+    <span class="text-text-muted/80">· {stage === "beta" ? "Beta" : "Coming soon"}</span>
+  )}
 </span>
