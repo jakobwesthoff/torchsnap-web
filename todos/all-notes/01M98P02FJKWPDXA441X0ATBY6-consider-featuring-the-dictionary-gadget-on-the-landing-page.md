@@ -17,7 +17,7 @@ Decide whether the Dictionary joins the featured gadgets on the landing page, an
 ## Proposal
 
 - The featured gadgets are the `FEATURED` list in `web/src/landing/gadgets/gadgets.ts`: Emoji Picker, Calculator and Bangs, each with `name`, `badge`, `hook`, `body`, `icon`, `tilt`, a light and a dark `screenshot` from `web/src/assets/gadgets/{light,dark}/`, `alt` and `docs` (`GADGET_DOCS.dictionary` already exists). `web/src/landing/gadgets/gadgets.test.ts` pins the list of names, and the tilts alternate left and right.
-- Screenshots of the launcher are trimmed with `just trim-image` (`web/README.md`). Take them from a real build on macOS, like the existing three. A good query shows both columns and a group, such as `dict laufen`.
+- Screenshots of the launcher are trimmed with `just trim-image` (`README.md`). Take them from a real build on macOS, like the existing three. A good query shows both columns and a group, such as `dict laufen`.
 - The gadget is not released yet, so the change goes to `next`.
 
 ## Open questions

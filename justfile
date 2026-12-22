@@ -32,7 +32,7 @@ build-favicon:
 build-og:
     bun run build:og
 
-# Trim fully transparent margins from an image (see web/README.md)
+# Trim fully transparent margins from an image (see README.md)
 [positional-arguments]
 trim-image *args:
     bun run trim:image "$@"
