@@ -27,9 +27,8 @@ All text on the site follows `docs/copywriting-guide.md`.
 
 - The root `justfile` is the entrypoint for every task. Add new tasks
   there as recipes.
-- The quality gate is `just fullcycle`. It must pass, and the build must
-  print only the warnings listed in `web/README.md`, "Expected build
-  warnings". Fix any other warning or error.
+- The quality gate is `just fullcycle`. It must pass, and the build
+  prints no warning. Fix any new warning or error.
 - At the start of a session, before the first change that can affect
   the gate's outcome, run it once to get a baseline. If the baseline
   already fails, tell the user what fails and propose fixing it before

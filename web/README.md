@@ -86,13 +86,6 @@ path.
 workflow after publishing a stable release, so the feed and the version
 follow each release.
 
-### Expected build warnings
-
-The build prints one warning that needs no action:
-
-- `[astro-icon] Failed to load icons from "src/icons"`. The site uses
-  only Iconify icon sets and has no local icon directory.
-
 ## Generated assets
 
 These files are committed. Regenerate them only when their sources
@@ -136,8 +129,8 @@ then merged into `next`.
 
 Before pushing a change to `main`:
 
-1. Run `just fullcycle` and confirm it passes and the build prints only
-   the expected warning listed above.
+1. Run `just fullcycle` and confirm it passes and the build prints no
+   warning.
 2. Run `just preview` and check both pages in a browser, in light and
    dark mode.
 
