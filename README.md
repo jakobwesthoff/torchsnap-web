@@ -55,7 +55,8 @@ Every task in this repository runs through
 [`just`](https://github.com/casey/just), and `just --list` shows the
 recipes. Besides `just`, you need [Bun](https://bun.sh), which installs
 the packages and runs the scripts, and Node.js 26, which runs the Astro
-command line tool.
+command line tool. With [nvm](https://github.com/nvm-sh/nvm), `nvm install`
+reads the version from `.nvmrc` and switches to it.
 
 With these in place, two recipes start the site:
 
