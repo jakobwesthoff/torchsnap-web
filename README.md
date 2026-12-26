@@ -54,8 +54,8 @@ published.
 Every task in this repository runs through
 [`just`](https://github.com/casey/just), and `just --list` shows the
 recipes. Besides `just`, you need [Bun](https://bun.sh), which installs
-the packages and runs the scripts, and Node.js 22.23.4 or newer, which runs
-the Astro command line tool.
+the packages and runs the scripts, and Node.js 26, which runs the Astro
+command line tool.
 
 With these in place, two recipes start the site:
 
