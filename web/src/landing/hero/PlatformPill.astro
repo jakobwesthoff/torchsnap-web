@@ -5,20 +5,17 @@ type OS = "mac" | "win" | "linux";
 
 interface Props {
   os: OS;
-  available?: boolean;
-  // Qualifier shown after the label of an available platform, such as the
-  // hardware the download runs on.
+  // Where to get Torchsnap for this platform, linked from the label. A
+  // platform without it shows as "Coming soon".
+  downloadUrl?: string;
+  // Qualifier shown after the label of a platform with a download, such as
+  // the hardware it runs on.
   note?: string;
   // Version of the current download, linked to its release notes.
   version?: { number: string; url: string };
-  // Where a platform without a download stands: a beta build exists, or
-  // nothing yet.
-  stage?: "beta" | "soon";
-  // Page that says how to get the beta build. Links the stage.
-  stageUrl?: string;
 }
 
-const { os, available = false, note, version, stage = "soon", stageUrl } = Astro.props;
+const { os, downloadUrl, note, version } = Astro.props;
 
 const META: Record<OS, { icon: string; label: string }> = {
   mac: { icon: "simple-icons:apple", label: "macOS" },
@@ -27,21 +24,26 @@ const META: Record<OS, { icon: string; label: string }> = {
 };
 
 const { icon, label } = META[os];
-const stageLabel = stage === "beta" ? "Beta" : "Coming soon";
 ---
 
 <span
   class:list={[
     "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium",
-    available
+    downloadUrl
       ? "border-border bg-surface text-text-secondary"
       : "border-border-divider bg-surface-inset text-text-muted",
   ]}
 >
   <Icon name={icon} class="h-3.5 w-3.5" />
-  <span>{label}</span>
-  {available && note && <span class="text-text-muted">· {note}</span>}
-  {available && version && (
+  {downloadUrl ? (
+    <a href={downloadUrl} class="underline-offset-2 hover:underline">
+      {label}
+    </a>
+  ) : (
+    <span>{label}</span>
+  )}
+  {downloadUrl && note && <span class="text-text-muted">· {note}</span>}
+  {downloadUrl && version && (
     <a
       href={version.url}
       target="_blank"
@@ -51,13 +53,5 @@ const stageLabel = stage === "beta" ? "Beta" : "Coming soon";
       · v{version.number}
     </a>
   )}
-  {!available && stageUrl && (
-    <a
-      href={stageUrl}
-      class="text-text-muted underline-offset-2 transition-colors hover:text-text-secondary hover:underline"
-    >
-      · {stageLabel}
-    </a>
-  )}
-  {!available && !stageUrl && <span class="text-text-muted/80">· {stageLabel}</span>}
+  {!downloadUrl && <span class="text-text-muted/80">· Coming soon</span>}
 </span>

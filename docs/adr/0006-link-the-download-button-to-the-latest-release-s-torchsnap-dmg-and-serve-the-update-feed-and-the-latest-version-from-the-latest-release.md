@@ -6,6 +6,8 @@ Date: 2026-09-23
 
 Accepted
 
+Amended by [9. Show the download button for the visitor's system and lead Linux to the install page](0009-show-the-download-button-for-the-visitor-s-system-and-lead-linux-to-the-install-page.md)
+
 ## Context
 
 The hero's "Download for macOS" button needs a target that always serves

@@ -140,9 +140,14 @@ version in the hero, linked to the release notes.
 If the download fails, or the file names no stable version, the build
 fails. The deployed site, and with it the feed, then stays as it was.
 
-The download button links to `Torchsnap.dmg` of the latest release
-through GitHub's `releases/latest/download/` address, so it needs no
-change per release.
+The hero has one download button, and it fits the visitor's system. On
+Linux it says "Download for Linux" and leads to
+[Installing on Linux](https://docs.torchsnap.app/start/installing-on-linux/)
+in the docs, which has the files for every processor. Everywhere else it
+says "Download for macOS" and links to `Torchsnap.dmg` of the latest
+release through GitHub's `releases/latest/download/` address, so it needs
+no change per release. `DownloadButton.astro` in
+`web/src/landing/hero/` detects Linux from the browser's user agent.
 
 Feed and version change only when the site is built again. torchsnap's
 `just release-publish` starts this repository's deploy workflow after a

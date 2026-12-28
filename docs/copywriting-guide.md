@@ -78,8 +78,9 @@ Openness comes with proof the reader can check. The Open card ends with
 "The source is on GitHub if you want to verify any of that yourself.",
 and the hero puts "Free, forever." next to the license.
 
-Platform status is stated as it is. The hero offers the macOS download
-and marks Linux as "Beta" and Windows as "Coming soon".
+Platform status is stated as it is. The hero offers the download for the
+visitor's system, macOS or Linux, and marks Linux as "Beta" and Windows as
+"Coming soon".
 
 ## The voice
 
@@ -163,8 +164,8 @@ moment the text describes, and its alt text says what can be seen there.
 of their own are named in running text. The set keeps growing, so the
 text says so instead of giving a number.
 
-**Buttons and links say where they lead.** "Download for macOS" and
-"gadget guide" tell the reader what happens on a click.
+**Buttons and links say where they lead.** "Download for macOS",
+"Download for Linux" and "gadget guide" tell the reader what happens on a click.
 
 **The page title and the description repeat the hero.** They show up in
 search results and shared links, and they should promise what the visitor
@@ -234,8 +235,8 @@ hairy this way comes."
   global hotkey."
 - Keys show as keycaps with their glyphs, ⌘ ⌃ ⌥ ⇧, and with "Space",
   "Esc" and "F19" spelled out.
-- Platforms are macOS, Linux and Windows. The download runs on "Apple
-  silicon, macOS 12+".
+- Platforms are macOS, Linux and Windows. The macOS download runs on "Apple
+  silicon, macOS 12+", the Linux downloads on "x86_64 and ARM".
 - The license is written "MPL-2.0".
 - The costume count is "500-plus".
 - A middle dot "·" separates the parts of a label: eyebrows, platform

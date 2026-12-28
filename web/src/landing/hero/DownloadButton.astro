@@ -1,0 +1,21 @@
+---
+import Button from "../../design-system/Button.astro";
+import detectPlatform from "./detectPlatform.inline.js?raw";
+import { LINUX_DOWNLOAD_URL, MACOS_DOWNLOAD_URL } from "./downloads";
+
+// The download for the visitor's system. Both buttons are in the page, and
+// the mark of the detection picks one. Systems other than Linux get the one
+// for macOS.
+---
+
+<script is:inline set:html={detectPlatform} />
+<span class="contents in-data-[platform=linux]:hidden">
+  <Button variant="primary" icon="heroicons:arrow-down-tray" href={MACOS_DOWNLOAD_URL}>
+    Download for macOS
+  </Button>
+</span>
+<span class="hidden in-data-[platform=linux]:contents">
+  <Button variant="primary" icon="heroicons:arrow-down-tray" href={LINUX_DOWNLOAD_URL}>
+    Download for Linux
+  </Button>
+</span>
