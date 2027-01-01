@@ -1,0 +1,10 @@
+---
+// Marks the page with `data-season="winter"` while it is winter where the
+// visitor is. Place it before LyingSnow.astro and FallingSnow.astro, which
+// show themselves only on a marked page, so the mark is there before the
+// browser draws them.
+
+import markWinter from "./markWinter.inline.js?raw";
+---
+
+<script is:inline set:html={markWinter} />

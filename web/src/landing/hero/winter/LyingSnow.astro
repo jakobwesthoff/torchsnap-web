@@ -1,0 +1,172 @@
+---
+// Snow lying on the launcher card and on the owl that sits on it. Place it in
+// the positioned box whose top is the card's upper edge and which is as wide
+// as the card. The figure is 170px wide, centred, its top 138px above the
+// card. The pictures are painted for this very figure and for a few card
+// widths.
+//
+// It shows itself only on a page that WinterMark.astro marked. On any other the
+// elements are not displayed, so no picture is downloaded.
+
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import card327 from "./pictures/card-6-327.png";
+import card416 from "./pictures/card-6-416.png";
+import card520 from "./pictures/card-6-520.png";
+import front327 from "./pictures/front-6-327.png";
+import front416 from "./pictures/front-6-416.png";
+import front520 from "./pictures/front-6-520.png";
+
+// The pictures are painted at twice their size on screen.
+async function imageSet(picture: ImageMetadata) {
+  const [once, twice] = await Promise.all(
+    [picture.width / 2, picture.width].map((width) =>
+      getImage({ src: picture, width, format: "webp" }),
+    ),
+  );
+  return `-webkit-image-set(url("${once.src}") 1x, url("${twice.src}") 2x)`;
+}
+
+const PAIRS = {
+  narrow: [card327, front327],
+  middle: [card416, front416],
+  wide: [card520, front520],
+};
+const urls: string[] = await Promise.all(
+  Object.entries(PAIRS).map(
+    async ([name, [card, front]]) =>
+      `--card-${name}: ${await imageSet(card)}; --front-${name}: ${await imageSet(front)}`,
+  ),
+);
+const pictures = urls.join("; ");
+---
+
+{/* Behind the owl, in front of the card. */}
+<div class="lying-snow card-layer" style={pictures} aria-hidden="true">
+  <div class="card-snow">
+    <span class="left-end"></span>
+    <span class="left-side"></span>
+    <span class="middle"></span>
+    <span class="right-side"></span>
+    <span class="right-end"></span>
+  </div>
+</div>
+{/* In front of the owl. */}
+<div class="lying-snow front-layer" style={pictures} aria-hidden="true">
+  <div class="front-snow"></div>
+</div>
+
+<style>
+  .lying-snow {
+    display: none;
+  }
+
+  :global([data-season="winter"]) .lying-snow {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    container-type: inline-size;
+  }
+
+  .card-layer {
+    z-index: 5;
+    top: -25px;
+    height: 49px;
+  }
+
+  .front-layer {
+    z-index: 11;
+    top: -158px;
+    height: 182px;
+  }
+
+  /* `--width` is the card width a pair of pictures was painted for. The pair
+     always comes from the same one. */
+  .card-snow,
+  .front-snow {
+    --width: 327;
+    --card: var(--card-narrow);
+    --front: var(--front-narrow);
+  }
+
+  @container (372px <= width < 468px) {
+    .card-snow,
+    .front-snow {
+      --width: 416;
+      --card: var(--card-middle);
+      --front: var(--front-middle);
+    }
+  }
+
+  @container (width >= 468px) {
+    .card-snow,
+    .front-snow {
+      --width: 520;
+      --card: var(--card-wide);
+      --front: var(--front-wide);
+    }
+  }
+
+  .front-snow {
+    width: 170px;
+    height: 100%;
+    margin-inline: auto;
+    background: var(--front) center / 100% 100%;
+  }
+
+  /* The card's picture in five slices. The round ends and the middle, which
+     lies under the front picture, keep their size, so the two pictures meet
+     exactly. Only the sides between them are stretched to the card. */
+  .card-snow {
+    --end: 24;
+    --middle: 176;
+    --side: calc((var(--width) - 2 * var(--end) - var(--middle)) / 2);
+    display: flex;
+    height: 100%;
+  }
+
+  span {
+    background-image: var(--card);
+    background-repeat: no-repeat;
+    background-size: calc(var(--width) * 1px) 100%;
+  }
+
+  .left-end,
+  .right-end {
+    flex: 0 0 calc(var(--end) * 1px);
+  }
+
+  .left-end {
+    background-position: left;
+  }
+
+  .right-end {
+    background-position: right;
+  }
+
+  .middle {
+    flex: 0 0 calc(var(--middle) * 1px);
+    background-position: center;
+  }
+
+  /* A side shows `--side` pixels of the picture, whatever its own width. A
+     background position in percent is the share of the room the picture
+     leaves or overhangs, hence the divisor. */
+  .left-side,
+  .right-side {
+    flex: 1;
+    background-size: calc(var(--width) / var(--side) * 100%) 100%;
+  }
+
+  .left-side {
+    background-position: calc(var(--end) / (var(--width) - var(--side)) * 100%);
+  }
+
+  .right-side {
+    background-position: calc(
+      (var(--width) - var(--end) - var(--side)) / (var(--width) - var(--side)) * 100%
+    );
+  }
+</style>
