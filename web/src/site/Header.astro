@@ -29,14 +29,12 @@ const GITHUB_URL = "https://github.com/jakobwesthoff/torchsnap";
   ]}
   data-site-header
 >
-  {/* Inner row keeps a constant height across scroll states. The
-      sticky element used to collapse from py-5 to py-3 once scrolled
-      past the threshold, but a sticky element changing its own size
-      while the user scrolls is exactly what Firefox flags as a
-      "scroll-linked positioning effect" (jittery on async scroll,
-      thrashes scroll-anchoring). Visual feedback that the page has
-      scrolled now lives entirely in the outer header's bg / blur /
-      border / shadow change. */}
+  {/* Inner row keeps a constant height across scroll states. A sticky
+      element that changes its own size while the user scrolls is
+      exactly what Firefox flags as a "scroll-linked positioning effect"
+      (jittery on async scroll, thrashes scroll-anchoring). Visual
+      feedback that the page has scrolled lives entirely in the outer
+      header's bg / blur / border / shadow change. */}
   <div class="section-inner flex items-center justify-between gap-4 py-3">
     <a href="/" class="inline-flex items-center gap-2">
       <Image

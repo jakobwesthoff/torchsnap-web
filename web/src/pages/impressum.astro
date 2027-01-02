@@ -5,18 +5,15 @@
 // no separate /datenschutz route — matches the scope of the content
 // (single operator, no analytics, no third-party data flows).
 //
-// Contact details are anti-scraper-encoded with the same XOR + base64
-// pattern used elsewhere in the family of sites, but with a fresh
-// per-site random key so a one-time key compromise does not roll over
-// to other deployments. The plain-text values are recovered at runtime
+// Contact details are anti-scraper-encoded with XOR + base64 and a
+// random key of this site. The plain-text values are recovered at runtime
 // by a small inline script at the bottom of the page; users without
 // JavaScript see a localised note instead.
 
 import Layout from "../site/Layout.astro";
 
 // Anti-scraper-encoded contact strings — see runtime decode block at
-// the bottom. Generated with `tools/generate-impressum-contact.ts`
-// (one-shot script not committed).
+// the bottom.
 const ENCODED_KEY = "X3TFqWUEpiGJ";
 const PHONE_ENC = "YAd+c1V9eHJURWBieQt+";
 const EMAIL_ENC = "I1YrPwsKPD0RFTwkJVI3fQU6OA==";

@@ -42,7 +42,7 @@ describe("CAST", () => {
 });
 
 describe("MASCOTS", () => {
-  // The ids are the mascot keys of the torchsnap-mascot set, and each
+  // The ids are the mascot keys of the exported mascot set, and each
   // image file carries its key in its name. A card whose id and file
   // disagree would show one mascot under another one's name.
   it("binds every id to the image file of the same key", () => {
