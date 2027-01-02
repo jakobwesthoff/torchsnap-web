@@ -7,13 +7,14 @@ Snappy himself changes.
 Torchsnap's own code paints them, so the snow looks as it does in the app. It
 is in [`windows/launcher/snow/`](https://github.com/jakobwesthoff/torchsnap/tree/main/crates/torchsnap-app/src/windows/launcher/snow)
 of the app. The four files `noise.rs`, `figure.rs`, `profile.rs` and
-`paint.rs` do the painting, and they need nothing of the app but the `image`
-crate. Copy them into a small Rust program of your own that does this:
+`paint.rs` do the painting. They need nothing else of the app, only the
+`image` crate. Copy them without their test modules into a small Rust program
+of your own that does this:
 
 1. Load `snappy-original-1024.png`, scale it to 384 pixels and read it with
-   `Figure::read`. Its `Stand` says where Snappy stands on the card, in CSS
-   pixels from the card's top left corner.
-2. Build a `CardSnow` for the card.
+   `Figure::read`. The `Stand` you pass along says where Snappy stands on the
+   card, in CSS pixels from the card's top left corner.
+2. Build a `CardSnow` from the card, this figure and the values below.
 3. Save what `paint::card_picture` and `paint::front_picture` return as PNG.
    The first is the snow on the card, which lies behind Snappy. The second is
    the snow on his head and in front of his feet.
