@@ -18,7 +18,7 @@ GitHub redirects
 the asset called `<name>` in the latest release of that repository.
 
 Torchsnap updates itself from a feed at
-`https://torchsnap.app/updates/latest.json` (torchsnap ADR 0025). Each
+`https://torchsnap.app/updates/latest.json` (torchsnap ADR 59). Each
 torchsnap release uploads that feed as `release.json`, whose `version`
 field names the release.
 
