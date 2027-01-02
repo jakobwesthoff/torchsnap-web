@@ -19,6 +19,8 @@ Code: `web/src/landing/hero/LauncherPreview.astro`.
   in `web/src/landing/mascot-theater/cast.ts`. The current mascot goes through
   `astro:assets` (webp, densities 1/2/3, eager, high fetch priority); the cycler
   must not lose that.
+- The winter snow on the owl's head fits the original costume alone
+  (`web/src/landing/hero/winter/`), so each costume needs its own picture.
 - Name-tag pill styled with the site's surface and border tokens.
 - With `prefers-reduced-motion: reduce`, show one random costume and do not
   rotate.

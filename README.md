@@ -29,6 +29,16 @@ markup drawn to look like the app, showing what the app would show for
 its query. When the app's look changes, the preview has to be updated by
 hand.
 
+In winter the hero is snowed in, as the app is: in December and January, and
+in June and July for visitors south of the equator. `web/src/landing/hero/winter/`
+holds that snow. The browser tells the place by the name of its time zone, so
+to see the snow in another month, change the date or the time zone of your
+system or your browser. The lying snow is pictures painted by the app's code
+for this card and this Snappy
+([ADR 10](docs/adr/0010-let-snow-lie-and-fall-on-the-hero-in-the-app-s-winter-months.md)), and
+[the README next to them](web/src/landing/hero/winter/pictures/README.md)
+says how to paint new ones.
+
 All text on the site follows
 [docs/copywriting-guide.md](docs/copywriting-guide.md). It describes how
 the site sounds and how it talks about Snappy, the owl mascot. We record

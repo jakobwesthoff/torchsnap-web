@@ -1,0 +1,151 @@
+---
+// Snow falling around the launcher card and its figure. Place it first in
+// the positioned box whose top is the card's upper edge and whose bottom is
+// the card's lower one: the flakes behind are then drawn under the card, and
+// every fifth one falls in front of the figure. It shows itself only on a
+// page that WinterMark.astro marked.
+
+import { flakes } from "./flakes";
+
+const FLAKES = flakes(72, 3);
+const LAYERS = [
+  { name: "behind", list: FLAKES.filter((flake) => !flake.inFront) },
+  { name: "in-front", list: FLAKES.filter((flake) => flake.inFront) },
+];
+
+// The way of a flake, from above the area to below it, to turn its speed into
+// the duration of one fall: the area's height with the hero's card in it.
+const WAY = 520;
+
+const round = (value: number) => Math.round(value * 100) / 100;
+---
+
+{LAYERS.map(({ name, list }) => (
+  <div class:list={["snowfall", name]} aria-hidden="true">
+    {list.map((flake) => {
+      const fall = WAY / flake.speed;
+      return (
+        <i
+          style={{
+            "--column": `${round(flake.column * 100)}%`,
+            // The halo reaches 2.3 radii from the middle.
+            "--size": `${round(flake.radius * 4.6)}px`,
+            "--opacity": round(flake.opacity),
+            "--fall": `${round(fall)}s`,
+            "--fallen": `${round(-flake.progress * fall)}s`,
+            "--sway": `${round(flake.swaySeconds)}s`,
+            "--swayed": `${round(-flake.swayProgress * 2 * flake.swaySeconds)}s`,
+            "--reach": `${round(flake.swayReach)}px`,
+          }}
+        />
+      );
+    })}
+  </div>
+))}
+
+<style>
+  .snowfall {
+    display: none;
+  }
+
+  :global([data-season="winter"]) .snowfall {
+    display: block;
+    position: absolute;
+    /* 190px above the card stays below the header, and the section's bottom
+       padding is the room below. To the sides it reaches 64px where the
+       viewport has them and 24px, the page's gutter, where it does not; the
+       12px are room for a scrollbar, which vw includes. */
+    top: -190px;
+    bottom: -48px;
+    left: max(-64px, min(-24px, calc(50% - 50vw + 12px)));
+    right: max(-64px, min(-24px, calc(50% - 50vw + 12px)));
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+    /* All four edges fade, so nobody sees where the snow ends. */
+    mask-image:
+      linear-gradient(to right, transparent, black 40px calc(100% - 40px), transparent),
+      linear-gradient(transparent, black 40px calc(100% - 40px), transparent);
+    mask-composite: intersect;
+  }
+
+  @media (width >= 64rem) {
+    :global([data-season="winter"]) .snowfall {
+      bottom: -64px;
+    }
+  }
+
+  /* These flakes are gone 14px above the card, which starts 190px down, so
+     that none crosses its text. */
+  :global([data-season="winter"]) .in-front {
+    z-index: 20;
+    mask-image:
+      linear-gradient(to right, transparent, black 40px calc(100% - 40px), transparent),
+      linear-gradient(transparent, black 40px 152px, transparent 176px);
+  }
+
+  /* A white spot over a bluish halo. */
+  i {
+    position: absolute;
+    top: 0;
+    left: var(--column);
+    width: var(--size);
+    height: var(--size);
+    opacity: var(--opacity);
+    background:
+      radial-gradient(closest-side, #fff, rgb(255 255 255 / 0.85) 29%, transparent 65%),
+      radial-gradient(
+        closest-side,
+        hsl(212 45% 55% / 0.38),
+        hsl(212 45% 55% / 0.32) 45%,
+        transparent
+      );
+    /* `transform` and `translate` are two properties, so the fall and the
+       sway each get their own timing and both stay off the main thread. */
+    animation:
+      fall var(--fall) var(--fallen) linear infinite,
+      sway var(--sway) var(--swayed) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+
+  /* The light page is white, and on it the white spot would leave only the ring
+     of the halo. There the whole flake is bluish. */
+  :global(html:not([data-theme="dark"])) i {
+    background: radial-gradient(
+      closest-side,
+      hsl(212 50% 66% / 0.75),
+      hsl(212 50% 66% / 0.6) 30%,
+      transparent 70%
+    );
+  }
+
+  /* Fewer flakes on a phone, whose narrow area would be crowded with all. */
+  @media (width < 40rem) {
+    i:nth-child(3n) {
+      display: none;
+    }
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-16px);
+    }
+    to {
+      transform: translateY(calc(100cqh + 16px));
+    }
+  }
+
+  @keyframes sway {
+    from {
+      translate: calc(var(--reach) * -1);
+    }
+    to {
+      translate: var(--reach);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-season="winter"]) .snowfall {
+      display: none;
+    }
+  }
+</style>
